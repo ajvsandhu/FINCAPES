@@ -17,9 +17,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
-DEMO = HERE / "public_demo"
-OUT = HERE / "outputs_public_compare"
+HERE = Path(__file__).resolve().parents[1]
+DEMO = HERE / "data" / "public_demo"
+OUT = HERE / "outputs" / "public_compare"
 BAS = ("CISO", "ERCO", "MISO", "PJM")
 BA_LABELS = {
     "CISO": "California\n(CISO)",

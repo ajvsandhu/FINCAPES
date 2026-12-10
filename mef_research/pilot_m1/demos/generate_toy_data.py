@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-OUT = Path(__file__).resolve().parent / "toy_data"
+OUT = Path(__file__).resolve().parents[1] / "data" / "toy"
 SEED = 7
 
 FACTORS = {

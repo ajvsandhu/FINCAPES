@@ -14,8 +14,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(__file__).resolve().parent / "outputs_jamali_illustration"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).resolve().parents[1] / "outputs" / "jamali_illustration"
 HEAT = ROOT / "output" / "jamali_inventory" / "annual_operating_characteristics.csv"
 
 # Illustrative fuel prices and carbon contents for ranking only.

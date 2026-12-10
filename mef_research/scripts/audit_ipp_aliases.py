@@ -16,7 +16,7 @@ class TextOnly(HTMLParser):
     def handle_data(self,data):
         if not self.skip and data.strip():self.parts.append(data.strip())
 
-BASE=Path(__file__).resolve().parent
+BASE=Path(__file__).resolve().parents[1]
 ROOT=BASE.parent
 OUT=BASE/'output/ipp_alias_audit'
 
@@ -27,7 +27,7 @@ def save(name,rows):
 
 def audit():
     OUT.mkdir(parents=True,exist_ok=True)
-    manifest=json.loads((BASE/'ipp_alias_manifest.json').read_text())
+    manifest=json.loads((BASE/'manifests'/'ipp_alias_manifest.json').read_text())
     sources={s['source_id']:s for s in manifest['inputs']}
     for s in sources.values():
         assert hashlib.sha256((ROOT/s['path']).read_bytes()).hexdigest()==s['sha256'],s['path']

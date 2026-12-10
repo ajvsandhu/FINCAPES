@@ -15,9 +15,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
-TOY = HERE / "toy_data" / "toy_interval_operations.csv"
-OUT = HERE / "outputs_toy_geothermal"
+HERE = Path(__file__).resolve().parents[1]
+TOY = HERE / "data" / "toy" / "toy_interval_operations.csv"
+OUT = HERE / "outputs" / "toy_geothermal"
 FACTORS = {"coal": 1.00, "gas": 0.42, "oil": 0.75, "geo": 0.00, "other": 0.05}
 # Extra geothermal capacity (MW) tested in the counterfactual.
 EXTRA_GEO_MW = 500.0

@@ -12,9 +12,9 @@ from pathlib import Path
 
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
-RAW = HERE / "public_demo" / "raw" / "EIA930_BALANCE_2024_Jan_Jun.csv"
-OUT = HERE / "public_demo"
+HERE = Path(__file__).resolve().parents[1]
+RAW = HERE / "data" / "public_demo" / "raw" / "EIA930_BALANCE_2024_Jan_Jun.csv"
+OUT = HERE / "data" / "public_demo"
 BAS = ("CISO", "ERCO", "MISO", "PJM")  # CAISO area, ERCOT, plus coal-heavier systems
 
 # Approximate average intensities (tCO2 / MWh) for construction only.

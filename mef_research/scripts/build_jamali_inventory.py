@@ -6,7 +6,7 @@ import json
 import re
 import fitz
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / 'mef_research'
 OUT = BASE / 'output/jamali_inventory'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -31,7 +31,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def run():
-    manifest = json.loads((BASE / 'jamali_inventory_manifest.json').read_text())
+    manifest = json.loads((BASE / 'manifests' / 'jamali_inventory_manifest.json').read_text())
     for source in manifest['inputs']:
         path = ROOT / source['path']
         assert sha(path) == source['sha256'], path
@@ -141,7 +141,7 @@ def run():
     assert all(r['name'] and r['planned_mw'] is not None for r in planned)
     (OUT / 'planning_table_cells.json').write_text(json.dumps(raw,ensure_ascii=False,indent=2)+'\n')
 
-    seed=json.loads((BASE / 'jamali_existing_resource_evidence.json').read_text())
+    seed=json.loads((BASE / 'manifests' / 'jamali_existing_resource_evidence.json').read_text())
     existing=[]
     for i,r in enumerate(seed['resources'],1):
         page=r['page']

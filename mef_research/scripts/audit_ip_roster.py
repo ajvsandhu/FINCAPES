@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 import fitz
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(__file__).resolve().parents[1]
 ROOT = BASE.parent
 OUT = BASE/'output/ip_roster_audit'
 URL = 'https://ipstore.plnindonesiapower.co.id:1996/statisticreport2024/files/downloads/Laporan_Statistik_IP_2024.pdf'
@@ -29,7 +29,7 @@ def words(page):
 
 def audit():
     OUT.mkdir(parents=True,exist_ok=True)
-    manifest=json.loads((BASE/'ip_roster_manifest.json').read_text())
+    manifest=json.loads((BASE/'manifests'/'ip_roster_manifest.json').read_text())
     for item in manifest['inputs']:
         assert hashlib.sha256((ROOT/item['path']).read_bytes()).hexdigest()==item['sha256'],item['path']
     pdf=fitz.open(BASE/'raw/pln_ip_statistics_2024.pdf')

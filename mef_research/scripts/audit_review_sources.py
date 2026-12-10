@@ -6,11 +6,12 @@ from pathlib import Path
 
 
 def main():
-    review_root = Path(__file__).resolve().parent
-    manifest = json.loads((review_root / "source_manifest.json").read_text())
-    deeper_manifest = json.loads((review_root / "deeper_review_manifest.json").read_text())
-    long_run_manifest = json.loads((review_root / "long_run_review_manifest.json").read_text())
-    planning_manifest = json.loads((review_root / "planning_input_audit_manifest.json").read_text())
+    review_root = Path(__file__).resolve().parents[1]
+    manifests_dir = review_root / "manifests"
+    manifest = json.loads((manifests_dir / "source_manifest.json").read_text())
+    deeper_manifest = json.loads((manifests_dir / "deeper_review_manifest.json").read_text())
+    long_run_manifest = json.loads((manifests_dir / "long_run_review_manifest.json").read_text())
+    planning_manifest = json.loads((manifests_dir / "planning_input_audit_manifest.json").read_text())
     snapshots = manifest["snapshots"] + deeper_manifest["snapshots"] + long_run_manifest["snapshots"] + planning_manifest["snapshots"]
     for source in snapshots:
         source_path = (review_root / source["local_path"]).resolve()

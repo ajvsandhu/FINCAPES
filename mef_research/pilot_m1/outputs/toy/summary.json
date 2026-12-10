@@ -1,6 +1,6 @@
 {
   "disclaimer": "ILLUSTRATIVE SYNTHETIC EXAMPLE \u2014 NOT A JAMALI MEF",
-  "input": "/Users/ajay/Github REPOS/FINCAPES/mef_research/pilot_m1/toy_data/toy_interval_operations.csv",
+  "input": "/Users/ajay/Github REPOS/FINCAPES/mef_research/pilot_m1/data/toy/toy_interval_operations.csv",
   "emissions_construction": "provided_co2_tonnes",
   "n_intervals_after_diff": 17567,
   "train_fraction": 0.75,

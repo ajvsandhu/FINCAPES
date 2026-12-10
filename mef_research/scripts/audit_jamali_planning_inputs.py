@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-REVIEW_ROOT = Path(__file__).resolve().parent
+REVIEW_ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY_ROOT = REVIEW_ROOT.parent
 OUTPUT_ROOT = REVIEW_ROOT / "output" / "jamali_input_audit"
 YEARS = list(range(2025, 2035))
@@ -166,8 +166,8 @@ def draw_boundary_gaps(records):
 
 
 def main():
-    manifest = json.loads((REVIEW_ROOT / "planning_input_audit_manifest.json").read_text())
-    long_run = json.loads((REVIEW_ROOT / "long_run_review_manifest.json").read_text())
+    manifest = json.loads((REVIEW_ROOT / "manifests" / "planning_input_audit_manifest.json").read_text())
+    long_run = json.loads((REVIEW_ROOT / "manifests" / "long_run_review_manifest.json").read_text())
     ruptl_source = next(source for source in long_run["repository_inputs"] if source["source_id"] == "L6")
     ruptl_path = REPOSITORY_ROOT / ruptl_source["repository_path"]
     verified_bytes(ruptl_path, ruptl_source)

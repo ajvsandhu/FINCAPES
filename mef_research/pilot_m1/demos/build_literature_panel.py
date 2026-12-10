@@ -8,7 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-OUT = Path(__file__).resolve().parent / "public_demo"
+OUT = Path(__file__).resolve().parents[1] / "data" / "public_demo"
 
 # Sourced from Siler-Evans (2012) dissertation Table 2.1 (2006–2011) and Table 2.2 (2007).
 # CO2 MEF units: kg/MWh. This is published evidence, not a new estimation.

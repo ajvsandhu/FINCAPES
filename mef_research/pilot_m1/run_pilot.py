@@ -16,8 +16,8 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_INPUT = HERE / "toy_data" / "toy_interval_operations.csv"
-DEFAULT_FACTORS = HERE / "toy_data" / "toy_emission_factors.csv"
+DEFAULT_INPUT = HERE / "data" / "toy" / "toy_interval_operations.csv"
+DEFAULT_FACTORS = HERE / "data" / "toy" / "toy_emission_factors.csv"
 
 
 def parse_args() -> argparse.Namespace:
@@ -195,8 +195,8 @@ def plot_train_test(train: pd.DataFrame, test: pd.DataFrame, fit: dict, outdir: 
 
 def main() -> None:
     args = parse_args()
-    is_toy = "toy_data" in str(args.input)
-    outdir = args.outdir or (HERE / ("outputs_toy" if is_toy else "outputs_run"))
+    is_toy = "data/toy" in str(args.input) or "toy_data" in str(args.input)
+    outdir = args.outdir or (HERE / "outputs" / ("toy" if is_toy else "run"))
     outdir.mkdir(parents=True, exist_ok=True)
 
     df = load_interval(args.input, args.factors)

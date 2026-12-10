@@ -15,9 +15,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
-DEMO = HERE / "public_demo"
-OUT = HERE / "outputs_data_gap"
+HERE = Path(__file__).resolve().parents[1]
+DEMO = HERE / "data" / "public_demo"
+OUT = HERE / "outputs" / "data_gap"
 BAS = ("MISO", "CISO")  # coal-heavier vs cleaner contrast
 BA_LABELS = {
     "MISO": "US Midwest (MISO)",

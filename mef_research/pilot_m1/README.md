@@ -1,69 +1,69 @@
-# M1 historical-regression pilot scaffold
+# M1 Historical-Regression Pilot Scaffold
 
-Ready-to-run short-run MEF pilot recommended in the readiness assessment.
+Ready-to-run short-run MEF pilot recommended in the Jamali readiness assessment.
 
 ## Important
 
-- Default inputs under `toy_data/` are **synthetic**.
-- Outputs under `outputs_toy/` are **illustrative only**.
-- **Do not report toy β values as a Jamali MEF.**
-- When UIP2B data arrive, map them to [schema.md](schema.md) and re-run with `--input`.
+- Default inputs under `data/toy/` are **synthetic**.
+- Outputs under `outputs/` are **illustrative / method demonstrations only**.
+- **Do not report toy or U.S. demo β values as a Jamali MEF.**
+- When PLN UIP2B interval data arrive, map them to [schema.md](schema.md) and run `run_pilot.py --input ...`.
 
-## Quick start
+## Folder structure
+
+```text
+pilot_m1/
+├── README.md       # This guide
+├── schema.md       # Expected input schema for interval demand, generation, and CO₂
+├── run_pilot.py    # Main historical-regression pilot script
+├── data/
+│   ├── toy/        # Synthetic grid inputs
+│   └── public_demo/# Public U.S. EIA-930 hourly demo inputs (Jan–Jun 2024)
+├── demos/          # Scripts for synthetic, public U.S., and data-gap demonstrations
+└── outputs/        # Demo outputs (not Jamali MEFs)
+```
+
+## Quick start (synthetic toy grid)
 
 ```bash
 # from repository root
-python3 -B mef_research/pilot_m1/generate_toy_data.py
+python3 -B mef_research/pilot_m1/demos/generate_toy_data.py
 python3 -B mef_research/pilot_m1/run_pilot.py
 ```
 
-## What the pilot does
+### What `run_pilot.py` does
 
-1. Loads half-hourly demand, generation by fuel and CO₂ (measured or constructed).
-2. Computes interval changes \(\Delta Demand\) and \(\Delta CO_2\).
-3. Fits \(\Delta CO_2 = \alpha + \beta \Delta Demand\) on a chronological training window.
-4. Checks the training \(\beta\) on a later test window.
-5. Also estimates an hour-of-day MEF profile on the training window.
+1. Loads interval demand, generation by fuel, and CO₂ (measured or constructed).
+2. Computes interval changes ΔDemand and ΔCO₂.
+3. Fits ΔCO₂ = α + β ΔDemand on a chronological training window.
+4. Evaluates the fitted β on a later test window.
+5. Estimates an hour-of-day MEF profile on the training window.
 
-## Public non-Jamali demonstration (EIA-930)
+## Public non-Jamali demonstrations (U.S. EIA-930)
 
-Uses U.S. EIA Form EIA-930 hourly balance data for CISO, ERCO, MISO and PJM (Jan–Jun 2024).
-CO₂ is constructed from fuel generation × constant intensities.
-
-```bash
-# assumes EIA930_BALANCE_2024_Jan_Jun.csv already in public_demo/raw/
-python3 -B mef_research/pilot_m1/prepare_eia930_demo.py
-python3 -B mef_research/pilot_m1/build_literature_panel.py
-python3 -B mef_research/pilot_m1/run_public_comparisons.py
-```
-
-`run_public_comparisons.py` produces:
-- AEF vs demand MEF
-- demand MEF vs fossil-generation MEF
-- multi-BA hour-of-day profiles
-
-Do not report these β values as Jamali MEFs or as official U.S. policy factors.
-
-## Further illustrations (12 / 5a / 4a)
+Uses public U.S. EIA Form EIA-930 hourly balance data for CISO, ERCO, MISO, and PJM (Jan–Jun 2024). CO₂ is constructed from fuel generation × constant intensities. Do not report these β values as Jamali MEFs or official U.S. policy factors.
 
 ```bash
-python3 -B mef_research/pilot_m1/run_data_gap_simulation.py
-python3 -B mef_research/pilot_m1/run_toy_geothermal_counterfactual.py
-python3 -B mef_research/pilot_m1/run_jamali_merit_order_illustration.py
+# assumes EIA930_BALANCE_2024_Jan_Jun.csv is in data/public_demo/raw/
+python3 -B mef_research/pilot_m1/demos/prepare_eia930_demo.py
+python3 -B mef_research/pilot_m1/demos/build_literature_panel.py
+python3 -B mef_research/pilot_m1/demos/run_public_comparisons.py
 ```
 
-- **Data-gap:** hourly → daily → monthly → annual collapse on EIA demos  
-- **Toy geothermal:** with/without +500 MW geothermal counterfactual  
-- **Jamali cartoon:** night/peak merit-order illustration from NP heat rates  
+Additional method illustrations:
 
-All three are labelled non-Jamali-MEF (or illustrative only).
+```bash
+python3 -B mef_research/pilot_m1/demos/run_data_gap_simulation.py
+python3 -B mef_research/pilot_m1/demos/run_toy_geothermal_counterfactual.py
+python3 -B mef_research/pilot_m1/demos/run_jamali_merit_order_illustration.py
+```
 
-## Later: real UIP2B data
+## Running on real PLN UIP2B data (when available)
 
 ```bash
 python3 -B mef_research/pilot_m1/run_pilot.py \
   --input path/to/mapped_uip2b.csv \
   --factors path/to/emission_factors.csv \
-  --outdir mef_research/pilot_m1/outputs_jamali \
+  --outdir mef_research/pilot_m1/outputs/jamali_pilot \
   --label "PROVISIONAL JAMALI PILOT — REVIEW BEFORE PUBLICATION"
 ```
