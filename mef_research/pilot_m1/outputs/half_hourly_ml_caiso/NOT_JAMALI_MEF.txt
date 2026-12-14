@@ -1,0 +1,5 @@
+PUBLIC NON-JAMALI METHOD DEMONSTRATION (CAISO 30-MIN, H1 2024) — NOT A JAMALI MEF
+This directory contains a public U.S. (CAISO) 30-minute methodological pilot.
+It demonstrates chronological TimeSeriesSplit CV, baseline benchmarking, XGBoost
+regularization/overfitting controls, marginal-response extraction, and sensitivity
+analysis. Do NOT report these values as a Jamali MEF or official policy factor.

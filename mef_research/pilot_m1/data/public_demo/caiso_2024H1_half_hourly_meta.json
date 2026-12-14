@@ -1,0 +1,23 @@
+{
+  "disclaimer": "PUBLIC NON-JAMALI METHOD DEMONSTRATION ONLY \u2014 NOT A JAMALI MEF",
+  "source": "CAISO Today's Outlook historical 5-minute CSVs (demand, fuelsource, co2)",
+  "aggregation": "5-minute MW and tCO2/h averaged per 30-minute slot and multiplied by 0.5 h",
+  "start_date": "2024-01-01",
+  "end_date": "2024-06-30",
+  "days_requested": 182,
+  "days_succeeded": 182,
+  "days_failed": 0,
+  "failed_days": [],
+  "n_half_hourly_intervals": 8709,
+  "base_emission_factors_tco2_per_mwh": {
+    "coal": 1.0,
+    "natural_gas": 0.42,
+    "imports": 0.428,
+    "biogas": 0.45,
+    "biomass": 0.4,
+    "geothermal": 0.01,
+    "other": 0.05
+  },
+  "first_timestamp": "2024-01-01 00:00:00",
+  "last_timestamp": "2024-06-30 23:30:00"
+}

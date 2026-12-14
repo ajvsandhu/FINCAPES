@@ -1,55 +1,47 @@
-# FINCAPES: Jamali Marginal Emission Factor (MEF) Readiness
+# FINCAPES
 
-## Research question
+Supporting code, data, scripts, and figures for the Jamali marginal emission factor (MEF) research project.
 
-**What data and modelling approaches would be needed to estimate the short- and long-run marginal emissions effects of geothermal development in Jamali, and how could these inform assessment of the combined-margin (CM) approach?**
-
-No numerical Jamali MEF has been estimated or validated here. Published CM factors remain an accounting benchmark, not an observed MEF. Carbon crediting is treated as policy motivation for assessing CM, not as credit eligibility or issuance.
-
-## Repository layout
+## Repository Structure
 
 ```text
 mef_research/
-├── REPORT.md                 # Main working report
-├── MISSION.md                # Research scope and boundaries
-├── FINAL_READINESS.md        # Method-by-method readiness & draft UIP2B data request
-├── CREDIBILITY_PROTOCOL.md   # Criteria before a future MEF may inform CM assessment
-├── REFERENCES.md             # Consolidated bibliography
-├── pilot_m1/                 # Ready-to-run M1 historical-regression pilot scaffold & demos
-│   ├── README.md
-│   ├── schema.md
-│   ├── run_pilot.py
-│   ├── data/                 # Synthetic toy grid & public U.S. EIA-930 demo inputs
-│   ├── demos/                # Method demonstration & illustration scripts
-│   └── outputs/              # Demo outputs (illustrative only — not Jamali MEFs)
-├── docs/                     # Detailed literature reviews and Jamali data/fleet audits
-├── scripts/                  # Reproducible audit and inventory scripts
-├── manifests/                # Source checksum manifests and evidence JSONs
-├── output/                   # Reproducible tabular audit outputs
-├── figures/                  # Audit figure generation script and PNGs
-├── report_draft/             # Draft report HTML/PDF and embedded figure assets
-├── supporting_inputs/        # RUPTL extracts and Wayang Windu plant samples
-└── raw/                      # Archived official PDFs, HTML snapshots, and literature
+├── pilot_m1/
+│   ├── run_pilot.py         # Historical-regression (OLS) pilot script
+│   ├── schema.md            # Input CSV column format
+│   ├── demos/               # Synthetic and public U.S. EIA-930 demo scripts
+│   ├── ml_half_hourly/      # CAISO 30-min data fetcher and XGBoost/OLS benchmark
+│   ├── data/                # Toy and public U.S. demo datasets
+│   └── outputs/             # Model tables, JSON summaries, and plots
+├── scripts/                 # Data inventory and audit scripts
+├── output/                  # Tabular CSV/JSON outputs from audit scripts
+├── figures/
+│   ├── audit/               # Audit charts
+│   ├── report_figures/      # Main figures
+│   └── half_hourly_ml/      # Half-hourly CAISO benchmark figures
+├── manifests/               # Source checksum manifests
+├── supporting_inputs/       # RUPTL extracts and Wayang Windu plant samples
+└── raw/                     # Archived public PDFs, HTML snapshots, and datasets
 ```
 
-## Start here
+## Running the Scripts
 
-1. [Working report](mef_research/REPORT.md)
-2. [Final readiness assessment](mef_research/FINAL_READINESS.md)
-3. [Credibility protocol (MEF vs CM)](mef_research/CREDIBILITY_PROTOCOL.md)
-4. [Pilot M1 scaffold and demos](mef_research/pilot_m1/README.md) (method illustrations — not Jamali MEFs)
-5. [Detailed reviews and audits](mef_research/docs/)
+Synthetic OLS pilot:
 
-## Offline verification
+```bash
+python3 -B mef_research/pilot_m1/demos/generate_toy_data.py
+python3 -B mef_research/pilot_m1/run_pilot.py
+```
 
-Verify archived source checksums (hashes only, not model accuracy):
+Half-hourly CAISO benchmark (OLS, Ridge, XGBoost, and baselines):
+
+```bash
+python3 -B mef_research/pilot_m1/ml_half_hourly/fetch_caiso_half_hourly.py
+python3 -B mef_research/pilot_m1/ml_half_hourly/run_half_hourly_ml_pilot.py
+```
+
+Verify archived source checksums:
 
 ```bash
 python3 -B mef_research/scripts/audit_review_sources.py
-```
-
-Run the M1 pilot scaffold on synthetic toy data:
-
-```bash
-python3 -B mef_research/pilot_m1/run_pilot.py
 ```
