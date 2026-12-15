@@ -37,12 +37,15 @@ Otherwise the pilot constructs emissions from generation × emission factors.
 
 These are placeholders for annual heat-rate × fuel-carbon constructions. Replace with unit-specific factors when UIP2B / APPLE-GATRIK data arrive.
 
-## Estimand implemented by `run_pilot.py`
+## What the pilot measures
 
-\[
-\Delta CO2_t = \beta \cdot \Delta Demand_t + \varepsilon_t
-\]
+The fitted line includes an intercept. The slope describes how many tonnes of CO₂
+typically accompany one additional MWh of demand. Estimating the savings from
+a geothermal project requires a separate comparison with and without the project.
 
-- Chronological split (default: first 75% train, last 25% test)
-- Overall \(\beta\) plus hour-of-day profile on the training set
-- Toy outputs are illustrative only and must not be reported as Jamali MEFs
+- Fit the model to the first 75% of observations and test it on the last 25%.
+- Estimate a separate slope for each hour of the day on the training data.
+- Check for missing and duplicate timestamps before running the main pilot.
+  It subtracts adjacent rows, which may span a gap in an incomplete file.
+- Replace the demonstration factors before analysing local generation records.
+- Keep simulated results separate from Jamali evidence.

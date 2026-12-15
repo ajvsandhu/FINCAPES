@@ -110,7 +110,7 @@ def main() -> None:
         "assumptions": ASSUMPTIONS,
         "night": night,
         "peak": peak,
-        "source_heat_rates": str(HEAT),
+        "source_heat_rates": HEAT.relative_to(ROOT.parent).as_posix(),
     }
     (OUT / "illustration_summary.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
 

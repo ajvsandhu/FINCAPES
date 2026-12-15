@@ -263,10 +263,6 @@ def main() -> None:
     plot_multi_ba_hour(hour_profiles, OUT / "multi_ba_hour_demand_mef.png")
     ciso_erco_name = "ciso_erco_hour_profile_compare.png"
     plot_ciso_erco_hour(hour_profiles, summary, OUT / ciso_erco_name)
-    # Keep slide-facing copies next to the public demo inputs and report assets.
-    for dest_dir in (DEMO, HERE.parent / "report_draft" / "assets"):
-        dest_dir.mkdir(parents=True, exist_ok=True)
-        (dest_dir / ciso_erco_name).write_bytes((OUT / ciso_erco_name).read_bytes())
 
     meta = {
         "disclaimer": "PUBLIC EIA-930 DEMO — NOT A JAMALI MEF",

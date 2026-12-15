@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build report figures from audited Jamali evidence only.
+"""Generate optional diagnostic charts for the Jamali data audit.
 
 These charts summarise inventory and annual samples already in
 mef_research/output/. They do not estimate a Jamali MEF.
@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(__file__).resolve().parent / "audit"
+OUT = ROOT / "figures" / "audit"
 INV = ROOT / "output" / "jamali_inventory"
 IP = ROOT / "output" / "ip_roster_audit"
 

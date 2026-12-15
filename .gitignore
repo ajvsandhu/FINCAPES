@@ -220,3 +220,16 @@ __marimo__/
 # macOS
 .DS_Store
 
+
+# Local report drafts and temporary Office files
+/output/
+~$*
+
+# Exploratory charts and source-page snapshots can be regenerated locally.
+/mef_research/figures/audit/
+/mef_research/output/*/*.png
+/mef_research/output/*/*.html
+/mef_research/pilot_m1/data/public_demo/*.png
+/mef_research/pilot_m1/outputs/*/*.png
+!/mef_research/pilot_m1/outputs/half_hourly_ml_caiso/01_model_benchmark_rmse_r2.png
+/mef_research/pilot_m1/outputs/run/

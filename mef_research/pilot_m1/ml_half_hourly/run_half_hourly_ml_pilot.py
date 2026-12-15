@@ -643,42 +643,74 @@ def _style_ax(ax: plt.Axes) -> None:
 
 
 def plot_model_benchmark(comp_df: pd.DataFrame, outdir: Path) -> None:
-    df = comp_df.sort_values("test_rmse", ascending=False).reset_index(drop=True)
-    y = np.arange(len(df))
-    fig, axes = plt.subplots(1, 2, figsize=(13, 6.2), sharey=True)
+    labels = {
+        "Naive: Zero Change": "Zero change",
+        "Naive: Persistence (t-30m)": "Previous half hour",
+        "Naive: Yesterday (t-24h)": "Same slot yesterday",
+        "Naive: Last Week (t-7d)": "Same slot last week",
+        "Naive: 28-Day Slot Mean": "28 day mean for the same slot",
+        "Benchmark: Static AEF x dD": "Static AEF",
+        "Benchmark: Static CM Proxy x dD": "Static CM proxy",
+        "M1: Global OLS": "Global OLS",
+        "M1: 48-Slot Diurnal OLS": "OLS by half hour",
+        "Linear ML: Ridge Regression": "Ridge regression",
+        "XGBoost (Overfit Control)": "XGBoost control",
+        "XGBoost (Tuned Regularized)": "Regularized XGBoost",
+    }
+    scores = comp_df.set_index("model").loc[list(labels)]
+    ink, muted, blue = "#182D42", "#516475", "#276DA1"
+    fig = plt.figure(figsize=(11, 7.1), facecolor="white")
+    chart = fig.add_axes([0.335, 0.114, 0.367, 0.667])
+    rows = np.arange(len(scores), dtype=float)
+    for start in (5, 7, 10):
+        rows[start:] += 0.42
+    chart.set_ylim(rows[-1] + 0.54, -0.54)
+    max_error = scores[["cv_rmse_mean", "test_rmse"]].max().max()
+    chart.set_xlim(0, max(210, max_error * 1.03))
+    chart.set_xticks(np.arange(0, chart.get_xlim()[1], 50))
+    chart.tick_params(axis="x", length=0, pad=5, labelsize=11, colors=muted)
+    chart.set_yticks([])
+    chart.set_axisbelow(True)
+    chart.grid(axis="x", color="#DFE6EC", linewidth=0.8)
+    for spine in chart.spines.values():
+        spine.set_visible(False)
+    chart.barh(rows, scores["test_rmse"], height=0.42, color=blue)
+    for color, width in [("white", 4.8), (ink, 2.5)]:
+        chart.vlines(scores["cv_rmse_mean"], rows - 0.31, rows + 0.31,
+                     linewidth=width, color=color, zorder=3)
 
-    # Panel A: RMSE
-    ax = axes[0]
-    h = 0.36
-    ax.barh(y + h / 2, df["cv_rmse_mean"], height=h, color="#6d9dc5", label="5-Fold Chronological CV RMSE")
-    ax.barh(y - h / 2, df["test_rmse"], height=h, color="#1f4e78", label="Held-Out Test RMSE")
-    ax.set_yticks(y)
-    ax.set_yticklabels(df["model"], fontsize=8.5)
-    ax.set_xlabel("RMSE (tonnes CO₂ per 30-min interval) — lower is better")
-    ax.set_title("A. Prediction Error (CV vs Held-Out Test)")
-    ax.legend(loc="lower right", fontsize=8)
-    _style_ax(ax)
+    row_transform = matplotlib.transforms.blended_transform_factory(fig.transFigure, chart.transData)
+    for start in (5, 7, 10):
+        midpoint = (rows[start - 1] + rows[start]) / 2
+        chart.plot([0.02, 0.98], [midpoint, midpoint], transform=row_transform,
+                   clip_on=False, color="#D3DEE6", linewidth=0.9)
+    for position, result in zip(rows, scores.itertuples()):
+        chart.text(0.02, position, labels[result.Index], transform=row_transform,
+                   va="center", fontsize=12.3, color=ink)
+        values = [f"{result.cv_rmse_mean:.1f}", f"{result.test_rmse:.1f}",
+                  f"{result.test_r2:.3f}" if abs(result.test_r2) >= 0.0005 else "0.000"]
+        for column, value, color in zip((0.79, 0.88, 0.98), values, (muted, blue, ink)):
+            chart.text(column, position, value, transform=row_transform, ha="right",
+                       va="center", color=color, fontsize=12.3)
 
-    # Panel B: Test R²
-    ax = axes[1]
-    colors = [
-        "#2a9d8f" if "Tuned" in m else ("#c8553d" if "Overfit" in m else "#4a6fa5")
-        for m in df["model"]
-    ]
-    bars = ax.barh(y, df["test_r2"].clip(lower=-0.5), color=colors, height=0.6)
-    ax.axvline(0.0, color="#333", lw=1)
-    ax.set_xlabel("Held-Out Test R² (clipped at -0.5 for readability) — higher is better")
-    ax.set_title("B. Out-of-Sample Variance Explained (Test R²)")
-    for bar, r2_val in zip(bars, df["test_r2"]):
-        x_pos = max(bar.get_width(), -0.48) + 0.02
-        ax.text(x_pos, bar.get_y() + bar.get_height() / 2, f"{r2_val:.3f}", va="center", fontsize=8)
-    ax.set_xlim(-0.55, 1.05)
-    _style_ax(ax)
-
-    fig.suptitle("CAISO 30-Minute ΔCO₂ Model Benchmark: Naive, Static CM/AEF, OLS, Ridge & XGBoost", fontsize=11, fontweight="bold")
-    fig.text(0.01, 0.01, LABEL, fontsize=7.5, color="#9e2a2b")
-    fig.tight_layout(rect=[0, 0.03, 1, 0.95])
-    fig.savefig(outdir / "01_model_benchmark_rmse_r2.png", dpi=170)
+    fig.text(0.02, 0.936, "Predicting changes in CAISO emissions", fontsize=20,
+             color=ink, weight="bold")
+    fig.text(0.02, 0.878, "Lower RMSE (tonnes of CO₂ per half hour) and higher R² indicate better predictions.",
+             fontsize=12.5, color=muted)
+    fig.text(0.02, 0.806, "Model", fontsize=12, weight="bold", color=ink)
+    for column, heading in [(0.79, "Validation"), (0.88, "Test"), (0.98, "Test R²")]:
+        fig.text(column, 0.806, heading, fontsize=11.5, weight="bold", ha="right", color=ink)
+    chart.plot([0.335, 0.363], [0.816, 0.816], color=blue, linewidth=7,
+               solid_capstyle="butt", transform=fig.transFigure, clip_on=False)
+    fig.text(0.373, 0.806, "Test", fontsize=12, color=ink)
+    chart.plot([0.46, 0.46], [0.8, 0.832], color=ink, linewidth=2.5,
+               transform=fig.transFigure, clip_on=False)
+    fig.text(0.473, 0.806, "Validation", fontsize=12, color=ink)
+    chart.plot([0.02, 0.98], [0.785, 0.785], color="#A5B6C5", linewidth=1,
+               transform=fig.transFigure, clip_on=False)
+    fig.text(0.02, 0.026, "Five chronological validation splits   ·   Test from May 18 to June 30, 2024   ·   CAISO only, not Jamali",
+             fontsize=11, color=muted)
+    fig.savefig(outdir / "01_model_benchmark_rmse_r2.png", dpi=300, facecolor="white")
     plt.close(fig)
 
 

@@ -217,7 +217,8 @@ def main() -> None:
 
     summary = {
         "disclaimer": args.label,
-        "input": str(args.input),
+        "input": args.input.relative_to(HERE.parent.parent).as_posix()
+        if args.input.is_relative_to(HERE.parent.parent) else args.input.name,
         "emissions_construction": df.attrs.get("emissions_construction"),
         "n_intervals_after_diff": n,
         "train_fraction": args.train_fraction,

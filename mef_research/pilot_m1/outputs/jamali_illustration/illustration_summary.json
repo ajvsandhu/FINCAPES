@@ -22,5 +22,5 @@
     "illustrative_var_cost_usd_per_mwh": 62.51873015873016,
     "note": "demand above cartoon stack; last unit treated as marginal"
   },
-  "source_heat_rates": "/Users/ajay/Github REPOS/FINCAPES/mef_research/output/jamali_inventory/annual_operating_characteristics.csv"
+  "source_heat_rates": "mef_research/output/jamali_inventory/annual_operating_characteristics.csv"
 }
